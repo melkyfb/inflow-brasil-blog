@@ -1,0 +1,6 @@
+{
+  "name": "Inflow Brasil",
+  "description": "Observatório editorial de meteorologia, dinâmica atmosférica, análise de radar Doppler e padrões climáticos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

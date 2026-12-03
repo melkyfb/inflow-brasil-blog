@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Red Hat Display", system-ui, -apple-system, sans-serif;
+  --font-body: "Commissioner", system-ui, -apple-system, sans-serif;
+  --font-mono: "Reddit Mono", ui-monospace, monospace;
+
+  --color-bg: #0b1326;
+  --color-surface-lowest: #060e20;
+  --color-surface-low: #131b2e;
+  --color-surface: #171f33;
+  --color-surface-high: #222a3d;
+  --color-surface-highest: #2d3449;
+
+  --color-on-surface: #dae2fd;
+  --color-on-surface-variant: #bdc8d1;
+  --color-outline: #87929a;
+  --color-primary: #8ed5ff;
+  --color-on-primary: #00354a;
+  --color-sky-accent: #38bdf8;
+  --color-secondary: #cebdff;
+  --color-secondary-container: #4f319c;
+  --color-violet-accent: #a78bfa;
+}
+
+:root {
+  color-scheme: dark;
+  --inflow-outline-subtle: rgba(142, 213, 255, 0.12);
+  --inflow-outline-hover: rgba(142, 213, 255, 0.32);
+  --inflow-gradient-cta: linear-gradient(135deg, #38bdf8 0%, #a78bfa 100%);
+  --inflow-gradient-glow: radial-gradient(
+    900px 420px at 50% -120px,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(167, 139, 250, 0.06) 45%,
+    transparent 80%
+  );
+  --inflow-shadow-header: 0 8px 32px rgba(6, 14, 32, 0.55);
+  --inflow-shadow-card: 0 16px 40px -12px rgba(6, 14, 32, 0.65);
+  --inflow-shadow-card-hover: 0 22px 48px -10px rgba(6, 14, 32, 0.85);
+  --inflow-shadow-cta: 0 8px 24px -4px rgba(56, 189, 248, 0.32);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0b1326;
+  background-image: var(--inflow-gradient-glow);
+  background-repeat: no-repeat;
+  color: #dae2fd;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.inflow-cta-gradient {
+  background: var(--inflow-gradient-cta);
+  box-shadow: var(--inflow-shadow-cta);
+}
+
+.inflow-card-surface {
+  background-color: #171f33;
+  border: 1px solid var(--inflow-outline-subtle);
+  box-shadow: var(--inflow-shadow-card);
+}
+
+.inflow-card-surface:hover {
+  border-color: var(--inflow-outline-hover);
+  box-shadow: var(--inflow-shadow-card-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,1167 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inflow Brasil — Meteorologia e Dinâmica Atmosférica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <style data-stitch-original-href="32faab6477e70143===../../styles/inflow-theme.css">/* ==========================================================================
+   Inflow Brasil — Design System Tokens & Reusable Component Styles (Plain CSS)
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --color-bg: #0b1326;
+  --color-surface-lowest: #060e20;
+  --color-surface-low: #131b2e;
+  --color-surface: #171f33;
+  --color-surface-high: #222a3d;
+  --color-surface-highest: #2d3449;
+
+  --color-on-surface: #dae2fd;
+  --color-on-surface-variant: #bdc8d1;
+  --color-outline: #87929a;
+  --color-outline-subtle: rgba(142, 213, 255, 0.12);
+  --color-outline-hover: rgba(142, 213, 255, 0.32);
+
+  --color-primary: #8ed5ff;
+  --color-on-primary: #00354a;
+  --color-sky-accent: #38bdf8;
+  --color-secondary: #cebdff;
+  --color-secondary-container: #4f319c;
+  --color-violet-accent: #a78bfa;
+
+  --gradient-cta: linear-gradient(135deg, #38bdf8 0%, #a78bfa 100%);
+  --gradient-surface-glow: radial-gradient(
+    900px 420px at 50% -120px,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(167, 139, 250, 0.06) 45%,
+    transparent 80%
+  );
+
+  /* Typography */
+  --font-display: "Red Hat Display", system-ui, -apple-system, sans-serif;
+  --font-body: "Commissioner", system-ui, -apple-system, sans-serif;
+  --font-mono: "Reddit Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 48px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Elevation & Shadows */
+  --shadow-header: 0 8px 32px rgba(6, 14, 32, 0.55);
+  --shadow-card: 0 16px 40px -12px rgba(6, 14, 32, 0.65);
+  --shadow-card-hover: 0 22px 48px -10px rgba(6, 14, 32, 0.85);
+  --shadow-cta: 0 8px 24px -4px rgba(56, 189, 248, 0.32);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  background-image: var(--gradient-surface-glow);
+  background-repeat: no-repeat;
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Container */
+.inflow-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-xl);
+  padding-right: var(--space-xl);
+}
+
+/* ==========================================================================
+   Component: Top Navigation Bar
+   ========================================================================== */
+.inflow-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(19, 27, 46, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-outline-subtle);
+  box-shadow: var(--shadow-header);
+}
+
+.inflow-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 72px;
+}
+
+.inflow-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.inflow-brand__mark {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(142, 213, 255, 0.18);
+}
+
+.inflow-brand__text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+  white-space: nowrap;
+}
+
+.inflow-brand__text span {
+  color: var(--color-primary);
+}
+
+.inflow-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.inflow-nav__link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 120ms ease-out, border-color 120ms ease-out;
+  white-space: nowrap;
+}
+
+.inflow-nav__link:hover,
+.inflow-nav__link.is-active {
+  color: var(--color-on-surface);
+}
+
+.inflow-nav__link.is-active {
+  border-bottom-color: var(--color-sky-accent);
+}
+
+.inflow-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.inflow-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-high);
+  border: 1px solid var(--color-outline-subtle);
+  color: var(--color-on-surface);
+}
+
+/* ==========================================================================
+   Component: Buttons (.inflow-btn)
+   ========================================================================== */
+.inflow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  padding: 11px 22px;
+  transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out, box-shadow 120ms ease-out;
+  white-space: nowrap;
+}
+
+.inflow-btn--primary {
+  background: var(--gradient-cta);
+  color: var(--color-surface-lowest);
+  box-shadow: var(--shadow-cta);
+}
+
+.inflow-btn--primary:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.inflow-btn--primary:active {
+  transform: translateY(0);
+}
+
+.inflow-btn--secondary {
+  background-color: var(--color-surface-high);
+  color: var(--color-primary);
+  border: 1px solid rgba(142, 213, 255, 0.25);
+}
+
+.inflow-btn--secondary:hover {
+  background-color: var(--color-surface-highest);
+  border-color: rgba(142, 213, 255, 0.45);
+}
+
+.inflow-btn--icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: var(--color-surface-high);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-subtle);
+}
+
+.inflow-btn--icon:hover {
+  background-color: var(--color-surface-highest);
+}
+
+/* ==========================================================================
+   Component: Category Pill (.inflow-pill)
+   ========================================================================== */
+.inflow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.inflow-pill--sky {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: var(--color-primary);
+  border: 1px solid rgba(142, 213, 255, 0.26);
+}
+
+.inflow-pill--violet {
+  background-color: rgba(167, 139, 250, 0.15);
+  color: var(--color-secondary);
+  border: 1px solid rgba(206, 189, 255, 0.26);
+}
+
+.inflow-pill--slate {
+  background-color: var(--color-surface-highest);
+  color: var(--color-on-surface-variant);
+  border: 1px solid var(--color-outline-subtle);
+}
+
+/* ==========================================================================
+   Main Layout & Featured Hero Card
+   ========================================================================== */
+.inflow-main {
+  padding-top: 36px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+}
+
+.inflow-hero-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.inflow-hero-card:hover {
+  border-color: var(--color-outline-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.inflow-hero-card__media {
+  position: relative;
+  min-height: 380px;
+  background-color: var(--color-surface-lowest);
+  overflow: hidden;
+}
+
+.inflow-hero-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.inflow-hero-card:hover .inflow-hero-card__media img {
+  transform: scale(1.02);
+}
+
+.inflow-hero-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 60%, rgba(23, 31, 51, 0.55) 100%);
+  pointer-events: none;
+}
+
+.inflow-hero-card__body {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.inflow-hero-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.inflow-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-outline);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.inflow-hero-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+
+.inflow-hero-card__excerpt {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.inflow-hero-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-outline-subtle);
+}
+
+.inflow-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.inflow-author-meta__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.inflow-author-meta__role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-outline);
+}
+
+/* ==========================================================================
+   Section Header & Filter Bar
+   ========================================================================== */
+.inflow-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.inflow-section-header__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-on-surface);
+}
+
+.inflow-section-header__subtitle {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  color: var(--color-on-surface-variant);
+}
+
+.inflow-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inflow-filter-chip {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-subtle);
+  color: var(--color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.inflow-filter-chip:hover {
+  background-color: var(--color-surface-high);
+  color: var(--color-on-surface);
+}
+
+.inflow-filter-chip.is-active {
+  background-color: rgba(56, 189, 248, 0.16);
+  border-color: rgba(142, 213, 255, 0.4);
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Component: 3x3 Article Grid & Cards (.inflow-grid, .inflow-card)
+   ========================================================================== */
+.inflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.inflow-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+  height: 100%;
+}
+
+.inflow-card:hover {
+  transform: translateY(-3px);
+  background-color: var(--color-surface-high);
+  border-color: var(--color-outline-hover);
+}
+
+.inflow-card__media {
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-surface-lowest);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.inflow-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.inflow-card:hover .inflow-card__media img {
+  transform: scale(1.03);
+}
+
+.inflow-card__content {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.inflow-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inflow-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-on-surface);
+  text-wrap: balance;
+}
+
+.inflow-card__excerpt {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-on-surface-variant);
+  flex: 1;
+}
+
+.inflow-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--color-outline-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.inflow-card__read-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-outline);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.inflow-footer {
+  border-top: 1px solid var(--color-outline-subtle);
+  background-color: var(--color-surface-low);
+  padding: 28px 0;
+}
+
+.inflow-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.inflow-footer__copy {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-outline);
+}
+
+.inflow-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+.inflow-footer__links a:hover {
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Modal (Newsletter & Article Reader)
+   ========================================================================== */
+.inflow-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(6, 14, 32, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.inflow-modal-backdrop[hidden] {
+  display: none;
+}
+
+.inflow-modal {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-hover);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card-hover);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inflow-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.inflow-modal__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+
+.inflow-modal__body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-on-surface-variant);
+}
+
+.inflow-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--color-outline-subtle);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.inflow-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .inflow-hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .inflow-hero-card__media {
+    min-height: 280px;
+  }
+
+  .inflow-hero-card__media::after {
+    background: linear-gradient(180deg, transparent 55%, rgba(23, 31, 51, 0.7) 100%);
+  }
+
+  .inflow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .inflow-container {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  .inflow-nav {
+    display: none;
+  }
+
+  .inflow-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .inflow-hero-card__body {
+    padding: 24px;
+  }
+
+  .inflow-hero-card__title {
+    font-size: 24px;
+  }
+
+  .inflow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="inflow-navbar">
+    <div class="inflow-container inflow-navbar__inner">
+      <a href="#inicio" class="inflow-brand" aria-label="Inflow Brasil — Página inicial">
+        <span class="inflow-brand__mark" aria-hidden="true">
+          <!-- Custom Minimalist Vector Logo: Crescent Moon + Stylized Cloud -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="inflowLogoGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"></stop>
+                <stop offset="100%" stop-color="#A78BFA"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Crescent Moon -->
+            <path d="M15.8 4.2C14.1 4.2 12.6 5.1 11.8 6.5C13.6 6.7 15.1 8.2 15.3 10C16.7 9.2 17.6 7.7 17.6 6C17.6 5.3 17.4 4.7 17.1 4.2C16.7 4.2 16.2 4.2 15.8 4.2Z" fill="#CEBDFF"></path>
+            <!-- Stylized Cloud -->
+            <path d="M7.5 18.5H17C18.933 18.5 20.5 16.933 20.5 15C20.5 13.21 19.156 11.734 17.422 11.525C16.848 9.218 14.765 7.5 12.28 7.5C9.364 7.5 7 9.864 7 12.78C7 12.92 7.006 13.06 7.017 13.198C5.595 13.53 4.5 14.805 4.5 16.333C4.5 17.53 5.47 18.5 6.667 18.5H7.5Z" fill="url(#inflowLogoGrad)"></path>
+          </svg>
+        </span>
+        <span class="inflow-brand__text">Inflow <span>Brasil</span></span>
+      </a>
+
+      <nav class="inflow-nav" aria-label="Navegação principal">
+        <a href="#inicio" class="inflow-nav__link is-active">Início</a>
+        <a href="#previsoes" class="inflow-nav__link">Previsões</a>
+        <a href="#radar" class="inflow-nav__link">Radar</a>
+        <a href="#dinamica" class="inflow-nav__link">Dinâmica</a>
+        <a href="#clima" class="inflow-nav__link">Clima</a>
+      </nav>
+
+      <div class="inflow-navbar__actions">
+        <button type="button" id="openNewsletterBtn" class="inflow-btn inflow-btn--primary" data-component-id="button-primary" data-component-type="button" data-component-variant="primary">
+          <span data-design-text-token="label-lg">Assinar Boletim</span>
+        </button>
+        <button type="button" class="inflow-mobile-toggle" aria-label="Abrir menu">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="inicio" class="inflow-container inflow-main">
+    <!-- Featured Hero Blog Card -->
+    <section aria-label="Artigo em destaque">
+      <article class="inflow-hero-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+        <div class="inflow-hero-card__media">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNcWFWnVfvZHbVWIMlUvDGEsragNh-aA1R_PncPgxnBLNQOsV4j5L1qfm5y8wHkO7briAbAQUlCSrdOTZsaqFG4DWUz8xZJA9A6VUC6nVrTnFMsRRJwHOnytUla_xBQA254gg54ZYldeOmaR2UfD7RyedBKxiXQmkJrolEMrqM73Sxsta9a2166EpXJ-h1qGQwSzKqxoK3ENTndtR0A08gEkdd0aRaNHYuwY9il9mWMxDQku4mQobkvYqKZPZAejc" alt="Supercélula atmosférica ao entardecer sobre o interior paulista com nuvens densas em tons azul-ardósia e violeta" data-stitch-original-src="9cd21c55beb36360===../../images/hero_supercell_twilight.jpg">
+        </div>
+        <div class="inflow-hero-card__body">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="inflow-hero-card__meta">
+              <span class="inflow-pill inflow-pill--violet">Destaque Sinótico</span>
+              <time class="inflow-date" datetime="2026-12-03">03 DEZ 2026</time>
+            </div>
+            <h1 class="inflow-hero-card__title" data-design-text-token="display-lg">
+              Supercélula no Oeste Paulista: Estrutura de Radar e Cisalhamento Vertical
+            </h1>
+            <p class="inflow-hero-card__excerpt" data-design-text-token="body-lg">
+              Análise da convecção profunda associada ao jato de baixos níveis e à entrada de ar seco em médios níveis, revelando rotação persistente no mesociclone e rajadas severas registradas na estação de Bauru.
+            </p>
+          </div>
+          <div class="inflow-hero-card__footer">
+            <div class="inflow-author-meta">
+              <span class="inflow-author-meta__name">Dr. Rafael Albuquerque</span>
+              <span class="inflow-author-meta__role">22.3145° S, 49.0587° W • 1004 hPa</span>
+            </div>
+            <button type="button" class="inflow-btn inflow-btn--secondary js-read-article" data-title="Supercélula no Oeste Paulista: Estrutura de Radar e Cisalhamento Vertical" data-category="Destaque Sinótico" data-date="03 DEZ 2026" data-summary="Na tarde de terça-feira, a combinação entre forte aquecimento diurno (CAPE acima de 2.800 J/kg) e cisalhamento efetivo de 0–6 km próximo a 24 m/s sustentou uma supercélula clássica sobre o centro-oeste paulista. As varreduras volumétricas do radar banda-S indicaram eco em gancho bem definido e região de eco fraco limitada (BWER) entre 4 km e 7 km de altitude.">
+              <span data-design-text-token="label-lg">Ler artigo</span>
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3x3 Grid of Recent Meteorology Entries -->
+    <section aria-label="Publicações recentes">
+      <div class="inflow-section-header">
+        <div>
+          <h2 class="inflow-section-header__title">Boletins e Análises Recentes</h2>
+          <p class="inflow-section-header__subtitle">
+            Dinâmica atmosférica, leitura de radar Doppler, rastreamento de tempestades e padrões climáticos.
+          </p>
+        </div>
+        <div class="inflow-filter-bar" role="tablist" aria-label="Filtrar por categoria">
+          <button type="button" class="inflow-filter-chip is-active" data-filter="all">Todos</button>
+          <button type="button" class="inflow-filter-chip" data-filter="dinamica">Dinâmica Atmosférica</button>
+          <button type="button" class="inflow-filter-chip" data-filter="radar">Análise de Radar</button>
+          <button type="button" class="inflow-filter-chip" data-filter="tempestades">Tempestades</button>
+          <button type="button" class="inflow-filter-chip" data-filter="clima">Padrões Climáticos</button>
+        </div>
+      </div>
+
+      <div class="inflow-grid" id="articlesGrid">
+        <!-- Card 1 -->
+        <article class="inflow-card" data-category="radar">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAU-CDiEHgw7T_Tydu9ngzlEjFGCCpYHL9z3HOsKHRR-R7BeMxGXas27dN_bVPnnji6wJbjaezjkeGJxTlqeQ9di9N0bFBHDqV9Zl8rQ4W3vDokD5hY4Hk5SMR4AgGmFySNLrpSM1qbTIXFW0KEg58o-4YpTdW1UJhWMLVLpz1jsbEABvh1P1TTYgF_L6HdmbETrciTe03JgjklQaupiJOhb-qU3Z3nqciWwRM079TTbrPGgaUPCoC2d6V2FQ" alt="Varredura de radar Doppler sobre o litoral brasileiro" data-stitch-original-src="485a63f0c3d26d03===../../images/card_doppler_radar.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--sky">Análise de Radar</span>
+              <time class="inflow-date" datetime="2026-12-01">01 DEZ 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Assinaturas de Eco em Arco na Costa Sudeste</h3>
+            <p class="inflow-card__excerpt">
+              Como identificar frentes de rajada e jatos de influxo traseiro usando velocidade radial em banda-S.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">6 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="inflow-card" data-category="dinamica">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSh9p1RYQfvDS7loFnFPGG1OyXt2RfS9l-HA5ZbOd9j3YKysq_vmTatWeh4Y5wCo0-neMl8bkMwepCGsBclS0nbsKA1t27TJT6IbLwHxHKOGC2veFMmVMi0v2cktrAUx65FS-CtJt3JRFr4h9Dn22M8nVJNF5qwDFgJh7IngqaVcFzcdUt9KNtIi-J94KCtXeYo2a8zFjni182vpq1zy5fGePhSY003UdusKatoxWiMxsgCjgGhEtBGA" alt="Banda nebulosa de frente fria avançando sobre a serra" data-stitch-original-src="35410aff03b4d0b3===../../images/card_cold_front.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--violet">Dinâmica Atmosférica</span>
+              <time class="inflow-date" datetime="2026-11-29">29 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Ciclogênese Extratropical e Ventos no Litoral Sul</h3>
+            <p class="inflow-card__excerpt">
+              Acoplamento entre cavado em 500 hPa e advecção quente em superfície na bacia do Prata.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">8 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="inflow-card" data-category="tempestades">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPzil0hXcZUQ99vLVA51dcw14wSfcrz68SHLYi252stfdMl0tDEUSiVA3dCsvaq7Ol3xaSz1DBNmsJSZKmDyJFLzOZd04oOfSlJ8farLmrsiwZSI6FhIgXXGDjS-icWAaNKGi4hbo1GJl0e6g0SnP8yTQrIcs8owrPiD341jfUsPCGkymKMsjvp0mO0F5yTC-PCN2mU3v8lCfA5oiJxXkYaHGyOi4hU5Rzwl8sSNWNok49yXSLHLTjI10A8jk" alt="Descargas elétricas intranuvem em cumulonimbus noturno" data-stitch-original-src="5c8e27b1ce5b261d===../../images/card_lightning_cell.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--sky">Tempestades</span>
+              <time class="inflow-date" datetime="2026-11-26">26 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Salto de Relâmpagos em Núcleos Convectivos Severos</h3>
+            <p class="inflow-card__excerpt">
+              Correlação entre taxas de descargas GLM e intensificação rápida da corrente ascendente.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">5 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="inflow-card" data-category="dinamica">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtV3ukGi2jgOzCtGN5lT9eJzTxupZXUW6hRkcTKlhOTP1wZ6ren6ENvqUfHLjdZpnCiak27z9zuPSj7OhIxfmQrBH1DJtn_JY8VSk6wTZ6BcXi4dCqn8NCTGD5zUoYSpZl7rtMsO9MIpy6dWCU6gTjkIOt3ve9TdxQCcaAudhfz4vJReWR4MYT0y8SpyBpiKm40g8SvuALsoTyfGNY06odfcMW1hzdOidklfu-aHFcW0oHlPObVKyRgw" alt="Nuvens cirrus de alta altitude desenhando o jato subtropical" data-stitch-original-src="3ec5182bf1e003ea===../../images/card_jet_stream.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--violet">Dinâmica Atmosférica</span>
+              <time class="inflow-date" datetime="2026-11-23">23 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Bifurcação do Jato Subtropical em 250 hPa</h3>
+            <p class="inflow-card__excerpt">
+              Por que regiões de saída polar favorecem divergência em altos níveis e chuvas persistentes.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">7 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="inflow-card" data-category="clima">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVU4MmEdXajmRCuNVkvvTD1V8jF_XqM9LQv_us7v0u33YMBD7jgatBaAJg5NLBLWCizD4AoOXCNWuq_Sd0_oK9WmGSZfNXGYr3PfIZXPaxZFP438xmopASKaxIbOPxApU6iUWmCk6yhQkXhdWwrvcK3HDhgJ2rNkItpcXB_HKwHGjycZ5Kwv1165rf4ALgnI-hpdE3MDkLrinCNcBPltXlIL1QWOFzwDFVtcjdu93SNdq67fCuFoZcVL_SP3E" alt="Nebulosidade convectiva e umidade sobre a bacia amazônica" data-stitch-original-src="46d356a6501f196e===../../images/card_amazon_moisture.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--slate">Padrões Climáticos</span>
+              <time class="inflow-date" datetime="2026-11-19">19 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Transporte de Umidade na ZCAS de Primavera</h3>
+            <p class="inflow-card__excerpt">
+              Monitoramento do fluxo integrado de vapor entre a Amazônia Central e o Sudeste brasileiro.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">9 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="inflow-card" data-category="radar">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDypOx1oYeJ-Lj-VVMIwCp3BhgYW0D2MA31xLx7tVkyHL81OkA-ru2n9AYL0B5G0tJjG7ATn7hP0xxtQ94kRnLSIXoaxHqQ5pjvJ0JCSRTJ0WBMqRZW2zvNcaT2jJxRO3FvAR_cOovI9kbJvPRFrVbh00gHZuJ59cTYN0TsVlHa0fost_95-nkaIg7Y9BPg5qXfytnzJC-dqgLHGwmtHcHJZvrLoWaSRrXnZ1vK9HgsfQcw_pNzEUxcVHO7imc1Nv7r" alt="Estação meteorológica automática sob céu de tempestade" data-stitch-original-src="f973b7f11f509bc8===../../images/card_barometric_station.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--sky">Análise de Radar</span>
+              <time class="inflow-date" datetime="2026-11-15">15 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Calibração de Polarimetria Dupla em Chuva Intensa</h3>
+            <p class="inflow-card__excerpt">
+              Uso de Kdp e Zdr para estimativa quantitativa de precipitação sem atenuação de sinal.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">6 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="inflow-card" data-category="clima">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCm-zY088Gt4aZaBXzMOBn7wP2z4HVVcEDSQMd3_Nt4nJi84fg9PYosEJXcnA8Luyd7d0292-F6Hv4i7DnOnhd87H1TBZ6-tQZHB5nhlcmsE2Cs7AyMhCtSpAgZHy76mDpCyQ7qEoyvrpuiqD3BQvvsvRHR4djgORFhDnhlS58qlcZ7lnW4HZTiT9mkbKtjW2FXdEmkAvSLX7vAKKhAulu4aTkaWruImfzkLC9qsxE-HZcDHL5wL-Jkrrm6AA" alt="Superfície oceânica sob céu nublado crepuscular" data-stitch-original-src="eef4ee241fc4745c===../../images/card_el_nino_ocean.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--slate">Padrões Climáticos</span>
+              <time class="inflow-date" datetime="2026-11-11">11 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Teleconexões ENSO e Anomalias de Verão no Sul</h3>
+            <p class="inflow-card__excerpt">
+              Impacto das águas superficiais do Pacífico Equatorial na frequência de bloqueios atmosféricos.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">10 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="inflow-card" data-category="tempestades">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmwb9QFzzr9nTAWbrPHjOhHn3wgGNljCvhY0mhCxtcugNknVAblgXgWkWQ2xg1eHOnDpxl2QeubE_n_J15TRRrh-WuAA5pA9JuX5vPsIYIQ6LodgGrpHh0SxcERYz-FUYTy33bzsPCNcIvzDu1D_x-9vse7pT3LJo_yrjN_2ysiR2gOta7CWXkXBafsKASGhOdhe4fxnvF_oI_BMFIYjuFrN-3n6K0_GoUsaNS0vdxZomg_JV5fJnh4w" alt="Nuvem prateleira arcus avançando sobre o horizonte" data-stitch-original-src="144cfefe94903476===../../images/card_shelf_cloud.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--sky">Tempestades</span>
+              <time class="inflow-date" datetime="2026-11-08">08 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Anatomia de Nuvens Prateleira em Linhas de Instabilidade</h3>
+            <p class="inflow-card__excerpt">
+              Dinâmica da piscina fria e transição brusca de pressão na passagem de sistemas convectivos.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">5 min</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 9 -->
+        <article class="inflow-card" data-category="dinamica">
+          <div class="inflow-card__media">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRCHtOi5IRVcSqXHBobce94j-tLQSA6jXYSIa3P9nLYXdhQuXshT06oCioQZrNt2B3_hJN5shLtXYnVbp7dCSIg5w4qgRfNc-k95S2CD7SZ4oyIf7JWXeVNJv5hYdsu_sNeFDTgVWfCSooo6EpCq7xvdU0TG7HLNN_32RXXZ4_ROb2-eVDo5mK9IQc1tXrWl4Tyl75K25yOR-IejkX2gpbGsJsebfVfVXGekoa5J2YsSAmyoIFS6faW12dCMDVuQE" alt="Radiossonda meteorológica subindo em céu crepuscular" data-stitch-original-src="381db0dd9d7b956c===../../images/card_radiosonde_launch.jpg">
+          </div>
+          <div class="inflow-card__content">
+            <div class="inflow-card__meta">
+              <span class="inflow-pill inflow-pill--violet">Dinâmica Atmosférica</span>
+              <time class="inflow-date" datetime="2026-11-04">04 NOV 2026</time>
+            </div>
+            <h3 class="inflow-card__title">Leitura de Hodógrafas e Perfil Vertical Skew-T</h3>
+            <p class="inflow-card__excerpt">
+              Guia prático para avaliar helicidade relativa à tempestade e nível de condensação por levantamento.
+            </p>
+            <div class="inflow-card__footer">
+              <span>Ler análise</span>
+              <span class="inflow-card__read-time">7 min</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="inflow-footer">
+    <div class="inflow-container inflow-footer__inner">
+      <p class="inflow-footer__copy">© 2026 Inflow Brasil — Observatório Editorial de Meteorologia</p>
+      <div class="inflow-footer__links">
+        <a href="#previsoes">Modelos Numéricos</a>
+        <a href="#radar">Rede de Radares</a>
+        <a href="#clima">Arquivo Climático</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Newsletter Modal -->
+  <div class="inflow-modal-backdrop" id="newsletterModal" hidden role="dialog" aria-modal="true" aria-labelledby="newsletterTitle">
+    <div class="inflow-modal">
+      <div class="inflow-modal__header">
+        <div>
+          <span class="inflow-pill inflow-pill--sky">Boletim Semanal</span>
+          <h2 id="newsletterTitle" class="inflow-modal__title" style="margin-top: 8px;">Assinar Boletim Inflow Brasil</h2>
+        </div>
+        <button type="button" class="inflow-btn inflow-btn--icon" id="closeNewsletterBtn" aria-label="Fechar">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="inflow-modal__body">
+        Receba análises sinóticas, cartas de pressão e alertas de tempestades severas diretamente no seu e-mail toda segunda e quinta-feira.
+      </p>
+      <form id="newsletterForm" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="email" required placeholder="seu.email@exemplo.com.br" class="inflow-input" aria-label="Seu e-mail">
+        <button type="submit" class="inflow-btn inflow-btn--primary">Confirmar Assinatura</button>
+      </form>
+      <p id="newsletterFeedback" class="inflow-modal__body" style="color: var(--color-primary); display: none;">
+        Inscrição confirmada. Você receberá o próximo boletim sinótico.
+      </p>
+    </div>
+  </div>
+
+  <!-- Article Preview Modal -->
+  <div class="inflow-modal-backdrop" id="articleModal" hidden role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+    <div class="inflow-modal">
+      <div class="inflow-modal__header">
+        <div>
+          <span id="articleModalCategory" class="inflow-pill inflow-pill--violet">Análise</span>
+          <h2 id="articleModalTitle" class="inflow-modal__title" style="margin-top: 8px;">Título do Artigo</h2>
+        </div>
+        <button type="button" class="inflow-btn inflow-btn--icon" id="closeArticleBtn" aria-label="Fechar">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <time id="articleModalDate" class="inflow-date"></time>
+      <p id="articleModalBody" class="inflow-modal__body"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const filterChips = document.querySelectorAll('.inflow-filter-chip');
+      const cards = document.querySelectorAll('#articlesGrid .inflow-card');
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          filterChips.forEach((c) => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          const filter = chip.getAttribute('data-filter');
+          cards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.style.display = match ? 'flex' : 'none';
+          });
+        });
+      });
+
+      const newsletterModal = document.getElementById('newsletterModal');
+      const openNewsletterBtn = document.getElementById('openNewsletterBtn');
+      const closeNewsletterBtn = document.getElementById('closeNewsletterBtn');
+      const newsletterForm = document.getElementById('newsletterForm');
+      const newsletterFeedback = document.getElementById('newsletterFeedback');
+
+      openNewsletterBtn.addEventListener('click', () => {
+        newsletterModal.hidden = false;
+      });
+
+      closeNewsletterBtn.addEventListener('click', () => {
+        newsletterModal.hidden = true;
+      });
+
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        newsletterForm.style.display = 'none';
+        newsletterFeedback.style.display = 'block';
+      });
+
+      const articleModal = document.getElementById('articleModal');
+      const closeArticleBtn = document.getElementById('closeArticleBtn');
+      const articleModalTitle = document.getElementById('articleModalTitle');
+      const articleModalCategory = document.getElementById('articleModalCategory');
+      const articleModalDate = document.getElementById('articleModalDate');
+      const articleModalBody = document.getElementById('articleModalBody');
+
+      document.querySelectorAll('.js-read-article').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          articleModalTitle.textContent = btn.getAttribute('data-title');
+          articleModalCategory.textContent = btn.getAttribute('data-category');
+          articleModalDate.textContent = btn.getAttribute('data-date');
+          articleModalBody.textContent = btn.getAttribute('data-summary');
+          articleModal.hidden = false;
+        });
+      });
+
+      closeArticleBtn.addEventListener('click', () => {
+        articleModal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
